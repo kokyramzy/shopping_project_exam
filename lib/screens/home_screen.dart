@@ -20,7 +20,8 @@ class HomeScreen extends StatelessWidget {
             padding: const EdgeInsets.all(12),
             child: Center(
               // BUG 8
-              child: Text(provider.total.toString()),
+              //added toStringAsFixed(2) to appear after 0. two number
+              child: Text(provider.total.toStringAsFixed(2)),
             ),
           )
         ],
@@ -44,7 +45,8 @@ class HomeScreen extends StatelessWidget {
             price: "${p.price} LE",
             imageUrl: p.imageUrl,
             // BUG 9
-            onTap: () {},
+            //added Navigator.push to navigate to ProductDetailsScreen
+            onTap: () {Navigator.push(context, MaterialPageRoute(builder: (_)=>ProductDetailsScreen(product: p)));},
           );
         },
       ),

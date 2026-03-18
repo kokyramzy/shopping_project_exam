@@ -18,6 +18,8 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   void dispose() {
     // bug 1
+    //added  pass.dispose(); to free memory
+    pass.dispose();
     email.dispose();
     super.dispose();
   }
@@ -25,16 +27,17 @@ class _LoginScreenState extends State<LoginScreen> {
   void _login() {
 
     // BUG 2 – 
-    ScaffoldMessenger.of(context)
-        .showSnackBar(const SnackBar(content: Text('Logged in (demo)')));
-
     if (_formkey.currentState!.validate()) {
 
       //  BUG 3 
-      Navigator.push(
+      // change push to pushReplacement to user canot back to loginscreen
+      Navigator.pushReplacement(
         context,
         MaterialPageRoute(builder: (context) => const HomeScreen()),
       );
+      //added showSnackBar after navigator to appear in homescreen after login
+      ScaffoldMessenger.of(context)
+        .showSnackBar(const SnackBar(content: Text('Logged in (demo)')));
     }
   }
 
@@ -67,6 +70,10 @@ class _LoginScreenState extends State<LoginScreen> {
                     if (value == null || value.isEmpty) {
                       return 'invalid email';
                     }
+                    //added if to check email format
+                    if(!value.contains("@gmail")){
+                      return 'enter valid email';
+                    }
                     return null;
                   },
                   decoration: const InputDecoration(
@@ -84,7 +91,12 @@ class _LoginScreenState extends State<LoginScreen> {
                   validator: (value) {
                     // BUG 5 
                     if (value == null || value.isEmpty) {
-                      return 'invalid email';
+                      //delete invaild email and write invalid pass bec. it is password
+                      return 'invalid pass';
+                    }
+                    //added if to check password length
+                    if(value.length<6){
+                           return 'at least 6 char';
                     }
                     return null;
                   },
